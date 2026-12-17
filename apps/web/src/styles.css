@@ -804,7 +804,7 @@ header.site.stuck {
   white-space: nowrap;
 }
 .logo img {
-  height: 34px;
+  height: 40px;
   width: auto;
 }
 .logo small,
@@ -1562,7 +1562,7 @@ body:has(dialog[open]) .siteToasts {
     font-size: 20px;
   }
   .logo img {
-    height: 29px;
+    height: 34px;
   }
   .logo small {
     margin-top: 5px;

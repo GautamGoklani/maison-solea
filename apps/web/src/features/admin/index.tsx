@@ -230,7 +230,10 @@ export default function Admin() {
     >
       <aside>
         <Link to="/admin" className="deskName">
-          Maison Solea<small>Host desk</small>
+          <img src="/mark.svg" alt="" />
+          <span>
+            Maison Solea<small>Host desk</small>
+          </span>
         </Link>
         <nav aria-label="Host desk">
           {groups.map(([title, items]) => (

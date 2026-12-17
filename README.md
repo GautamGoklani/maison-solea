@@ -62,7 +62,7 @@ flowchart TD
   H --> G
 ```
 
-- apps/web contains React Router screens, Motion transitions, Tailwind and custom CSS, Sonner notifications, TanStack Query, React Hook Form and Lucide icons. Local WebP imagery and the lotus mark live in public.
+- apps/web contains React Router screens, Motion transitions, Tailwind and custom CSS, Sonner notifications, TanStack Query, React Hook Form and Lucide icons. Local WebP imagery and the palace arch and rising sun logo (mark.svg, favicon.svg) live in public.
 - apps/api contains the Hono entry point, session handling, catalogue access and booking, dashboard and pricing modules.
 - packages/shared defines Zod input schemas, date arithmetic and response types.
 - packages/database contains the PostgreSQL client, SQL migrations and fictional seed data.

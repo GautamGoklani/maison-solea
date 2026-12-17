@@ -34,9 +34,15 @@
   color: white;
 }
 .deskName {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0 12px 24px;
   font: 23px/1 var(--serif);
+}
+.deskName img {
+  height: 36px;
+  width: auto;
 }
 .admin > aside nav {
   display: grid;
