@@ -49,3 +49,29 @@ it('limits each visitor separately on Cloudflare', async () => {
   expect((await visit(crypto.randomUUID())).status).toBe(200)
   await sql`delete from limits where key like '/api/calendar %'`
 })
+it('trusts the address Vercel forwards only with the proxy key', async () => {
+  process.env.PROXY_KEY = 'test-proxy-key'
+  const body = JSON.stringify({ start: today(), category: 'garden-retreat-room' })
+  const visit = (address: string, key: string) =>
+    app.request('/api/calendar', {
+      method: 'POST',
+      headers: {
+        origin: process.env.ORIGIN!,
+        'Content-Type': 'application/json',
+        'cf-connecting-ip': 'shared-proxy',
+        'x-forwarded-for': address,
+        'x-proxy-key': key,
+      },
+      body,
+    })
+  try {
+    expect((await visit('a', 'wrong')).status).toBe(200)
+    await sql`update limits set hits=180 where key like '/api/calendar %'`
+    // A made-up address without the key does not escape the limit. With the key, visitors are separate.
+    expect((await visit('b', 'wrong')).status).toBe(429)
+    expect((await visit('b', 'test-proxy-key')).status).toBe(200)
+  } finally {
+    delete process.env.PROXY_KEY
+    await sql`delete from limits where key like '/api/calendar %'`
+  }
+})

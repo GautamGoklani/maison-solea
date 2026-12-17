@@ -1,6 +1,6 @@
 import { markRead } from './features/notifications/service.ts'
 import { calendar, calendarInput } from './features/availability/calendar.ts'
-import { Hono } from 'hono'
+import { Hono, type Context } from 'hono'
 import { HTTPException } from 'hono/http-exception'
 import { bodyLimit } from 'hono/body-limit'
 import { secureHeaders } from 'hono/secure-headers'
@@ -46,6 +46,14 @@ async function admit(key: string | null, max: number, minutes: number, host: str
     })
   return row
 }
+/** Cloudflare sees Vercel's address, so the visitor's is taken from Vercel once the key proves the request came through it. */
+function visitorAddress(c: Context) {
+  const key = process.env.PROXY_KEY,
+    forwarded = c.req.header('x-forwarded-for')?.split(',')[0].trim()
+  if (key && forwarded && hash(c.req.header('x-proxy-key') ?? '') === hash(key)) return forwarded
+  // Cloudflare sets this header itself. Without it, as on a local computer, the limit is shared.
+  return c.req.header('cf-connecting-ip')
+}
 const throttle = (key: string, max: number, minutes: number) => admit(key, max, minutes, null)
 app.use('*', secureHeaders(), bodyLimit({ maxSize: 32000 }))
 app.use('*', async (c, next) => {
@@ -60,8 +68,7 @@ app.use('*', async (c, next) => {
   const path = c.req.path,
     change = c.req.method !== 'GET',
     host = getCookie(c, 'solea') ? session(c) : null,
-    // Cloudflare sets this header itself. Without it, as on a local computer, the limit is shared.
-    address = c.req.header('cf-connecting-ip'),
+    address = visitorAddress(c),
     visitor = address ? ' ' + hash(address).slice(0, 24) : ''
   // Guests browsing the main site need neither check, so their pages skip this call.
   const s =

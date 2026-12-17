@@ -34,9 +34,9 @@ The Windows launcher generates credentials on first run. Use the ignored .env fo
 | pnpm check | Strict TypeScript checks |
 | pnpm build | Type-check, build the frontend and emit API JavaScript |
 | pnpm test | Vitest pricing and PostgreSQL integration tests |
-| pnpm worker | Run the built site in Cloudflare's runtime with the local database |
+| pnpm worker | Run the API in Cloudflare's runtime with the local database |
 | pnpm db:production | Migrate and seed the database in .env.production |
-| pnpm run deploy | Publish to Cloudflare |
+| pnpm run deploy | Publish the API to Cloudflare |
 | pnpm cpu | Processor time used by each kind of API request |
 | pnpm e2e | Playwright tests against the running site using installed Chrome |
 
@@ -105,25 +105,34 @@ Use JSON with the configured Origin on every POST. Session cookies are HttpOnly 
 | POST /api/admin/read | Authenticated notice ID and optional all flag to mark notices through that ID as read |
 | POST /api/admin/reset | Demo sessions only |
 
-### Deploying to Cloudflare
+### Deployment
 
-One Worker serves the website and the API from the same address. Pages and images are served by Cloudflare directly, and only `/api/*` and the site map run code. `wrangler.jsonc` holds the settings and `apps/api/src/worker.ts` is the entry point. PostgreSQL is hosted elsewhere, for example on Neon, and reached through Hyperdrive.
+| Part | Host | Settings |
+| --- | --- | --- |
+| Website | Vercel, https://maison-solea.gautamgoklani.com | `vercel.json` |
+| API | Cloudflare Worker `maison-solea-api` | `wrangler.jsonc`, entry point `apps/api/src/worker.ts` |
+| PostgreSQL | Neon, reached through Hyperdrive | `packages/database/migrations` |
 
-Try it on this computer first with `pnpm build` and `pnpm worker`, which runs the site at http://127.0.0.1:8787 in Cloudflare's own runtime with the local database.
+Vercel is connected to the GitHub repository and publishes the website on every push to main. It forwards `/api/*` to the Worker, so the browser sees one address and session cookies stay first-party. Publish API changes with `pnpm run deploy`.
+
+Try the API on this computer first with `pnpm worker`, which runs it in Cloudflare's own runtime on port 4176 with the local database. Run `pnpm vite` beside it for the website.
+
+To set it up again from nothing:
 
 1. Create an empty PostgreSQL 15 or newer database. Copy its **direct** connection string, not a pooled one, because Hyperdrive does the pooling.
-2. Create `.env.production` with `DATABASE_URL`, `ADMIN_EMAIL` and a new `ADMIN_PASSWORD` of at least 16 characters. Git ignores this file.
+2. Create `.env.production` with `DATABASE_URL`, `ADMIN_EMAIL`, a new `ADMIN_PASSWORD` of at least 16 characters and a long random `PROXY_KEY`. Git ignores this file.
 3. Run `pnpm db:production`. It creates the tables, the administrator and the sample hotel, and prints the database host it used. Run it again after adding a migration.
-4. Run `pnpm wrangler login`.
-5. Run `pnpm wrangler hyperdrive create maison-solea --caching-disabled --connection-string="<connection string>"`. Caching must stay off, or guests could see rooms that are already taken.
-6. Put the printed id in `wrangler.jsonc` in place of the zeros.
-7. Run `pnpm run deploy`. No other variables or secrets are needed.
+4. Run `pnpm wrangler login`, then `pnpm wrangler hyperdrive create maison-solea --caching-disabled --connection-string="<connection string>"`. Caching must stay off, or guests could see rooms that are already taken. Put the printed id in `wrangler.jsonc`.
+5. Run `pnpm run deploy --var PROXY_KEY:<key>`. Later deployments keep the value.
+6. Import the repository in Vercel, add the same `PROXY_KEY` as a Config environment variable, and add the domain. If the domain or Worker address changes, update `ORIGIN` in `wrangler.jsonc`, `vercel.json` and `sitemap.xml`.
+
+`PROXY_KEY` proves that a request came through Vercel, so the API can trust the visitor address Vercel supplies. It is kept out of Git because the repository is public.
 
 After deploying, open `/api/health` and make a test booking in a demo. Check CPU time in the Cloudflare dashboard under the Worker's metrics. An open host desk asks for updates every 30 seconds, which keeps a database that sleeps when idle awake.
 
 Guests are sent no emails, so a mail provider is needed for real bookings. Add Turnstile to the enquiry and account forms, and review accessibility, image rights and the sample policies before accepting real data. The verification workflow runs builds, Vitest and Chrome checks against a disposable PostgreSQL service and does not deploy.
 
-Rate limits count each visitor by the address Cloudflare supplies, and are shared by endpoint when that header is absent.
+Rate limits count each visitor by the address Vercel forwards, or the one Cloudflare supplies for direct requests, and are shared by endpoint when both are absent.
 
 Workers Free allows 10 ms of CPU per request, not counting time spent waiting for the database. Slow work therefore belongs in PostgreSQL: it hashes passwords and builds the catalogue and host desk responses, and a new demo is written in a few bulk inserts. Run `pnpm cpu` after changing the API. Its figures include local socket handling, so they are a guide rather than a Cloudflare measurement.
 

@@ -1,19 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "maison-solea",
+  "name": "maison-solea-api",
   "main": "apps/api/src/worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
-  "build": { "command": "node node_modules/vite/bin/vite.js build" },
-  "assets": {
-    "directory": "apps/web/dist",
-    "binding": "ASSETS",
-    // Every page address opens the website. Only these paths run the Worker.
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/sitemap.xml"]
-  },
-  // Replace the id with the one printed by `wrangler hyperdrive create`. See the README.
-  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" }],
+  // The website is on Vercel, which forwards /api/* here. ORIGIN is the address visitors use.
+  "vars": { "ORIGIN": "https://maison-solea.gautamgoklani.com" },
+  // Keeps PROXY_KEY, which is set in Cloudflare because this repository is public.
+  "keep_vars": true,
+  "workers_dev": true,
+  "preview_urls": false,
+  // The id is printed by `wrangler hyperdrive create`. It is not a credential. See the README.
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "3e6fa987afe34f2aa3bc5f185def51cc" }],
   // Runs the Worker near the database, because each request makes several calls to it.
   "placement": { "mode": "smart" },
   "observability": { "enabled": true }

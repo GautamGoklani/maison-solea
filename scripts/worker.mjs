@@ -1,10 +1,11 @@
-// Runs the built site in Cloudflare's own runtime on this computer, with the local database.
+// Runs the API in Cloudflare's own runtime on this computer, with the local database.
+// It takes the API's usual port, so `pnpm vite` serves a working site beside it.
 import { spawn } from 'node:child_process'
 process.loadEnvFile()
-const port = process.argv[2] ?? '8787'
+const port = process.argv[2] ?? '4176'
 const child = spawn(
   process.execPath,
-  ['node_modules/wrangler/bin/wrangler.js', 'dev', '--local', '--ip', '127.0.0.1', '--port', port],
+  ['node_modules/wrangler/bin/wrangler.js', 'dev', '--local', '--ip', '127.0.0.1', '--port', port, '--var', 'ORIGIN:' + process.env.ORIGIN],
   {
     stdio: ['ignore', 'inherit', 'inherit'],
     windowsHide: true,
