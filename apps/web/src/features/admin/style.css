@@ -1,0 +1,374 @@
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 0;
+  background:
+    linear-gradient(#12251f66, #12251faa),
+    url(/images/0.webp) center/cover;
+}
+.login > .pad {
+  padding: 36px;
+  background: var(--ivory);
+}
+.login h1 {
+  margin: 20px 0 8px;
+  font-size: 44px;
+}
+.login h2 {
+  font-size: 26px;
+}
+.login hr {
+  margin: 32px 0;
+}
+.admin {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #f4f5f2;
+  font-size: 15px;
+}
+.admin > aside {
+  padding: 28px 14px;
+  background: var(--green);
+  color: white;
+}
+.deskName {
+  display: block;
+  margin: 0 12px 24px;
+  font: 23px/1 var(--serif);
+}
+.admin > aside nav {
+  display: grid;
+  gap: 18px;
+  position: sticky;
+  top: 20px;
+}
+.admin > aside h2 {
+  margin: 0 0 4px 12px;
+  font: 600 13px/1.4 'Segoe UI', Arial, sans-serif;
+  letter-spacing: 0;
+  color: #e5bd82;
+}
+.admin > aside nav :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+.admin > aside nav :is(a, button):hover {
+  color: #ebce9f;
+}
+.admin > aside [aria-current] {
+  background: #ffffff24;
+  font-weight: 600;
+}
+.admin > section {
+  padding: 32px clamp(16px, 3vw, 48px) 64px;
+  min-width: 0;
+}
+.deskHead {
+  margin-bottom: 24px;
+}
+.deskHead .actions {
+  margin: 0;
+}
+.deskHead small {
+  font: 14px 'Segoe UI', Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.admin h1 {
+  margin: 4px 0;
+  font-size: 40px;
+}
+.admin > section h2 {
+  margin: 36px 0 14px;
+  font-size: 26px;
+}
+.admin dialog h3 {
+  font-size: 22px;
+  margin: 20px 0 10px;
+}
+.admin .btn {
+  min-height: 44px;
+  padding: 10px 18px;
+}
+.attention {
+  margin: 20px 0 28px;
+  padding: 4px 20px 20px;
+  background: #f8e9e2;
+  border-left: 3px solid #9c2b1b;
+}
+.admin .attention h2 {
+  margin: 16px 0 12px;
+}
+.metrics,
+.charts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+.metrics > div,
+.chart,
+.record,
+.card {
+  padding: 20px;
+  background: white;
+  box-shadow: 0 2px 6px #0001;
+  overflow-wrap: anywhere;
+}
+.metrics strong {
+  display: block;
+  margin-top: 4px;
+  font: 30px var(--serif);
+}
+.charts {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 36px;
+}
+.admin .chart h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+}
+.chart > div {
+  margin-top: 12px;
+}
+.chart > div > div {
+  margin-top: 4px;
+  background: #649283;
+  height: 6px;
+}
+.admin table {
+  width: 100%;
+  background: white;
+  text-align: left;
+  white-space: nowrap;
+}
+.admin th,
+.admin td {
+  border: 1px solid #e4e5df;
+  padding: 11px 14px;
+}
+.calendar th:first-child {
+  position: sticky;
+  left: 0;
+  background: white;
+}
+.calendar td {
+  text-align: center;
+}
+.calendar .now {
+  background: #edd3a8;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 16px 0;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legend i {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #c9cbc2;
+}
+.admin .taken {
+  background: #256551;
+  color: white;
+}
+.admin .hold {
+  background: #efd286;
+}
+.admin .blockDay {
+  background: #a5563d;
+  color: white;
+}
+.record {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.record .badge {
+  margin: 0 0 0 10px;
+}
+.record img {
+  width: 100px;
+  height: 70px;
+}
+.record > div {
+  flex-basis: 40%;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+.newBooking {
+  grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
+  gap: 24px;
+  margin: 0;
+}
+.newBooking .card {
+  margin: 0 0 18px;
+}
+.newBooking legend {
+  float: left;
+  width: 100%;
+  font: 23px var(--serif);
+}
+.newBooking legend + * {
+  clear: both;
+}
+.newBooking .panel {
+  top: 20px;
+  background: white;
+}
+.newBooking .panel h2 {
+  margin-top: 0;
+}
+@media (max-width: 1000px) {
+  .admin {
+    display: block;
+  }
+  .admin > aside {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 12px 0 6px;
+  }
+  .deskName {
+    display: none;
+  }
+  .admin > aside nav {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 0 8px;
+    position: static;
+  }
+  .admin > aside nav > div {
+    display: flex;
+    flex-wrap: nowrap;
+    position: relative;
+    padding-top: 20px;
+  }
+  .admin > aside h2 {
+    position: absolute;
+    top: 0;
+  }
+  .newBooking {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .admin h1 {
+    font-size: 32px;
+  }
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .metrics > div {
+    padding: 12px;
+  }
+  .metrics strong {
+    font-size: 22px;
+  }
+  .record > div {
+    flex-basis: 100%;
+  }
+}
+@media print {
+  body:has(dialog[open]) * {
+    visibility: hidden;
+  }
+  dialog[open],
+  dialog[open] * {
+    visibility: visible !important;
+  }
+  dialog[open] {
+    position: absolute;
+    max-height: none;
+  }
+  dialog button,
+  dialog form,
+  dialog .linkBox {
+    display: none !important;
+  }
+}
+.previewStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+.previewStrip .photo {
+  width: 65px;
+  height: 52px;
+}
+.previewStrip span {
+  text-decoration: underline;
+}
+.photoPicker {
+  padding: 46px 20px 20px;
+  width: min(720px, 92vw);
+}
+.photoPicker > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 32%), 1fr));
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.photoPicker > div button {
+  position: relative;
+  aspect-ratio: 1.4;
+}
+.photoPicker > div button[aria-pressed='true'] {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+.photoPicker > div span {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 3px 7px;
+  background: var(--green);
+  color: white;
+}
+.inbox .record {
+  border-inline-start: 4px solid transparent;
+}
+.inbox .unread {
+  border-color: #a97b3c;
+  background: #fffdf6;
+}
+.inbox .record p {
+  margin: 4px 0 0;
+}
+.inbox .record small {
+  font: 14px 'Segoe UI', Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.admin .filters {
+  align-items: end;
+}
+.admin > aside nav .count {
+  margin-left: 8px;
+}

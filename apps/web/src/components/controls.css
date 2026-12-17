@@ -1,0 +1,146 @@
+.control,
+.month,
+.picklist button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.control {
+  padding: 11px 12px;
+  border: 1px solid #c8c6ba;
+  background: #fff9;
+  min-height: 46px;
+  text-align: left;
+}
+.control svg:last-child {
+  width: 16px;
+  margin-left: auto;
+}
+.picker {
+  width: min(390px, 94vw);
+  box-shadow: 0 12px 70px #0004;
+  text-align: left;
+  font:
+    15px/1.5 'Segoe UI',
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: none;
+}
+.picker::backdrop {
+  background: #15271e82;
+  backdrop-filter: blur(4px);
+}
+.pickerBody {
+  padding: clamp(15px, 4vw, 26px);
+  animation: rise 0.25s;
+}
+.pickerBody > .row:first-child {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.month {
+  font: 22px var(--serif);
+  margin: 16px 0;
+}
+.month .circle {
+  width: 37px;
+  height: 37px;
+  border-color: #beb7a9;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+.days span {
+  font-size: 12px;
+  color: #6c6455;
+  padding: 6px;
+}
+.days button {
+  aspect-ratio: 1;
+  position: relative;
+  font-size: 15px;
+}
+.days .now:after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  position: absolute;
+  bottom: 3px;
+  background: var(--gold);
+  left: 48%;
+  border-radius: 50%;
+}
+.days .inRange,
+.days button:hover:enabled,
+.picklist button:hover {
+  background: #e1e7dc;
+  color: var(--green);
+}
+.days button[data-current='true'],
+.picklist button[data-current='true'] {
+  background: var(--green);
+  color: white;
+}
+.days button:focus-visible,
+.picklist button:focus-visible {
+  outline-offset: -3px;
+}
+.picklist {
+  max-height: 52svh;
+  overflow: auto;
+  padding-top: 10px;
+}
+.picklist button {
+  padding: 13px 14px;
+  border-bottom: 1px solid #ddd7c9;
+}
+input[type='checkbox'] {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #837b69;
+  cursor: pointer;
+  background: var(--ivory);
+  border-radius: 3px;
+}
+input[type='checkbox']:checked {
+  background: var(--green);
+  border-color: var(--green);
+}
+input[type='checkbox']:checked:before {
+  content: '';
+  width: 6px;
+  height: 11px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+input[type='number'] {
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+.days .nightStock {
+  display: block;
+  padding: 0;
+  font: 10px/1 Arial;
+  color: inherit;
+  opacity: 0.8;
+}
+.days button:has(.nightStock) {
+  min-height: 46px;
+}
+.picker p.calendarNote {
+  font-size: 12px;
+  text-align: center;
+  margin: 4px 0 12px;
+}

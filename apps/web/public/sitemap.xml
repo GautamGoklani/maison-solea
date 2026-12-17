@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>http://127.0.0.1:5176/</loc></url>
+<url><loc>http://127.0.0.1:5176/rooms</loc></url>
+<url><loc>http://127.0.0.1:5176/rooms/garden-retreat-room</loc></url>
+<url><loc>http://127.0.0.1:5176/rooms/heritage-courtyard-room</loc></url>
+<url><loc>http://127.0.0.1:5176/rooms/lake-view-suite</loc></url>
+<url><loc>http://127.0.0.1:5176/rooms/royal-terrace-suite</loc></url>
+<url><loc>http://127.0.0.1:5176/rooms/private-pool-villa</loc></url>
+<url><loc>http://127.0.0.1:5176/rooms/presidential-villa</loc></url>
+<url><loc>http://127.0.0.1:5176/experiences</loc></url>
+<url><loc>http://127.0.0.1:5176/dining</loc></url>
+<url><loc>http://127.0.0.1:5176/gallery</loc></url>
+<url><loc>http://127.0.0.1:5176/about</loc></url>
+<url><loc>http://127.0.0.1:5176/offers</loc></url>
+<url><loc>http://127.0.0.1:5176/contact</loc></url>
+<url><loc>http://127.0.0.1:5176/privacy</loc></url>
+<url><loc>http://127.0.0.1:5176/terms</loc></url>
+<url><loc>http://127.0.0.1:5176/cancellation</loc></url>
+</urlset>

@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: aavara
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    ports: ["127.0.0.1:55461:5432"]
+    volumes: ["hotel:/var/lib/postgresql/data"]
+volumes:
+  hotel: {}

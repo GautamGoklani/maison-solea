@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maison-solea",
+  "main": "apps/api/src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": { "command": "node node_modules/vite/bin/vite.js build" },
+  "assets": {
+    "directory": "apps/web/dist",
+    "binding": "ASSETS",
+    // Every page address opens the website. Only these paths run the Worker.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/sitemap.xml"]
+  },
+  // Replace the id with the one printed by `wrangler hyperdrive create`. See the README.
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "00000000000000000000000000000000" }],
+  // Runs the Worker near the database, because each request makes several calls to it.
+  "placement": { "mode": "smart" },
+  "observability": { "enabled": true }
+}

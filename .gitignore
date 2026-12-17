@@ -1,0 +1,12 @@
+node_modules/
+.env
+.local/
+.cache/
+dist/
+test-results/
+playwright-report/
+*.log
+.wrangler/
+.dev.vars
+.env.*
+!.env.example

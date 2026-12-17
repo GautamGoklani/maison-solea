@@ -1,0 +1,47 @@
+{
+  "name": "maison-solea",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "node scripts/start.mjs",
+    "local": "node scripts/start.mjs",
+    "build": "tsc && vite build && tsc -p apps/api/tsconfig.json",
+    "check": "tsc",
+    "test": "vitest run tests",
+    "e2e": "playwright test",
+    "db:production": "tsx scripts/database.ts seed --env=.env.production",
+    "worker": "node scripts/worker.mjs",
+    "deploy": "wrangler deploy",
+    "cpu": "tsx scripts/cpu.ts",
+    "db:migrate": "tsx scripts/database.ts",
+    "db:seed": "tsx scripts/database.ts seed"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.0",
+    "@tanstack/react-query": "^5.90.0",
+    "hono": "^4.12.0",
+    "lucide-react": "^1.0.0",
+    "motion": "^12.23.0",
+    "postgres": "^3.4.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.65.0",
+    "react-router-dom": "^7.9.0",
+    "sonner": "^2.0.7",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.0.0",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

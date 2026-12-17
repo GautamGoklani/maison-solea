@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      if (location.pathname === '/') {
+        const hero = document.createElement('link')
+        hero.rel = 'preload'
+        hero.as = 'image'
+        hero.imageSrcset = '/images/0-sm.webp 850w, /images/0.webp 1672w'
+        hero.imageSizes = '100vw'
+        hero.fetchPriority = 'high'
+        document.head.append(hero)
+      }
+    </script>
+    <link rel="preload" as="fetch" href="/api/catalog" crossorigin="anonymous" />
+    <title>Maison Solea · Udaipur</title>
+    <meta
+      name="description"
+      content="Explore a fictional lakeside retreat in Udaipur. Discover rooms, private villas and experiences in this interactive portfolio hotel."
+    />
+    <meta property="og:title" content="Maison Solea · Udaipur" />
+    <meta property="og:description" content="A fictional lakeside hotel in Udaipur. Discover rooms, private villas and experiences." />
+    <meta property="og:image" content="/images/0.webp" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/mark.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "name": "Maison Solea",
+        "description": "Fictional portfolio demonstration in Udaipur, India"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
